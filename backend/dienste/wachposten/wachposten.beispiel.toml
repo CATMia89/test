@@ -1,0 +1,103 @@
+# Wachposten – Beispiel-Config
+# ============================
+# Kopieren nach:  backend/data/wachposten/wachposten.toml
+# Alles, was hier fehlt, nimmt den Standardwert aus konfig.py.
+# Ohne diese Datei ist Wachposten AUS.
+
+# Hauptschalter. false = die Routine tut nichts (Dossiers auf Zuruf gehen trotzdem,
+# die lesen nur vorhandene Daten).
+aktiv = true
+
+# Wann die Routine laufen darf (Ortszeit). Leer [] = jederzeit.
+# Wachposten braucht keine GPU, aber Netz/CPU/Platte – hier legst du fest, wann das stören darf.
+zeitfenster = ["02:00-06:00", "13:00-14:00"]
+
+[feeds]
+aktiv = true               # false = gar keine Feed-Abrufe
+pause_sekunden = 5         # Pause zwischen zwei Feeds (Untergrenze im Code: 2)
+timeout_sekunden = 30
+max_megabyte = 8           # größere Antworten werden abgebrochen (Obergrenze im Code: 32)
+max_eintraege_pro_feed = 5000
+
+# abstand_stunden = frühestens so oft wird der Feed geholt (Untergrenze im Code: 1 Stunde).
+[feeds.feodo]
+aktiv = true
+abstand_stunden = 6
+[feeds.cisa_kev]
+aktiv = true
+abstand_stunden = 24
+[feeds.cert_bund]
+aktiv = true
+abstand_stunden = 6
+[feeds.spamhaus_drop]
+aktiv = true
+abstand_stunden = 24
+# Die nächsten zwei brauchen den kostenlosen abuse.ch-Key (siehe README). Ohne Key: sauber übersprungen.
+[feeds.urlhaus]
+aktiv = true
+abstand_stunden = 6
+[feeds.threatfox]
+aktiv = true
+abstand_stunden = 6
+tage = 1                   # wie viele Tage zurück (1–7)
+
+[greynoise]
+# ACHTUNG: aktiv = true schickt die IPs deiner Angreifer an GreyNoise (USA), um deren Ruf abzufragen.
+# Private und eigene Adressen werden nie gesendet.
+aktiv = false
+max_abfragen_pro_lauf = 5  # Obergrenze im Code: 10
+cache_tage = 7             # so lange wird eine Antwort wiederverwendet
+
+[schluessel]
+# Leer = backend/data/wachposten/schluessel.toml. Inhalt dieser Datei:
+#   abusech = "DEIN-AUTH-KEY"
+#   greynoise = "DEIN-KEY"      (optional)
+datei = ""
+
+[confidence]
+# CATs Stufenplan: hoch = offizielle Primärquelle, mittel = seriöse Sekundärquelle, niedrig = ungeprüft.
+cisa_kev = "hoch"
+cert_bund = "hoch"
+feodo = "mittel"
+urlhaus = "mittel"
+threatfox = "mittel"       # Einträge mit Quell-Sicherheit unter 50 % werden automatisch "niedrig"
+spamhaus_drop = "mittel"
+greynoise = "mittel"
+eigenes_system = "hoch"    # deine eigenen Logs sind eine Primärbeobachtung
+
+[eigenschutz]
+aktiv = true
+rueckblick_stunden = 24
+ssh = true                             # SSH-Journal auswerten
+firewall = true                        # Kernel-Log nach Firewall-Blocks durchsuchen
+firewall_kennungen = ["[UFW BLOCK]"]   # eigene nftables-Regeln: deren log-prefix hier ergänzen
+webserver_logs = []                    # z. B. ["/var/log/nginx/access.log"]
+bruteforce_schwelle = 5                # so viele SSH-Fehlversuche ...
+bruteforce_fenster_minuten = 10        # ... innerhalb dieser Zeit = Brute-Force
+portscan_schwelle = 10                 # so viele verschiedene abgewiesene Ports = Portscan
+wiederkehr_tage = 3                    # an so vielen verschiedenen Tagen gesehen = Wiederkehrer
+eigene_ips = []                        # deine eigenen öffentlichen IPs (zählen nie als Angreifer)
+max_angreifer_im_bericht = 30
+
+[honeypot]
+# Hier steht nur, WO Wachposten das Protokoll liest. Der Honeypot selbst hat eine eigene
+# Config (docs/wachposten/wachposten-honeypot.beispiel.toml) und ist dort standardmäßig AUS.
+protokoll = ""                         # z. B. "/var/lib/wachposten-honeypot/honeypot.jsonl"
+
+[cat_graph]
+# NUR-LESE-Brücke in CATs großen Entitätsgraphen ("ist diese IP schon woanders beobachtet worden?").
+# Bleibt aus, bis die echten Tabellen-/Spaltennamen eingetragen sind (Rückfrage 1).
+aktiv = false
+db_pfad = ""
+tabelle = ""
+spalte_typ = ""
+spalte_wert = ""
+
+[karte]
+aktiv = true
+# Optional: lokale Tabelle "IP-Bereich -> Land" (CSV: start_ip,end_ip,LAND) für den Layer
+# "Angreifer auf mein System". Leer = Layer bleibt ohne Länder.
+geo_csv = ""
+
+[dossier]
+herausgeber = "CAT Wachposten (privat)"

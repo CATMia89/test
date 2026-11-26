@@ -1,0 +1,13 @@
+# Vorlage: ein Wachposten-Durchgang (Benutzer-Dienst, kein sudo).
+# Ablegen unter ~/.config/systemd/user/  – zusammen mit wachposten-routine.timer
+# HINWEIS: in der Bau-Umgebung nicht startbar gewesen (kein systemd dort).
+[Unit]
+Description=Wachposten Routine (Feeds + Log-Auswertung)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Projekte/cat_full
+ExecStart=%h/Projekte/cat_full/venv/bin/python -m backend.dienste.wachposten routine
+# niedrige Priorität: CATs Antworten gehen immer vor
+Nice=15
+IOSchedulingClass=idle

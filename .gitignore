@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# Wachposten: Laufzeitdaten und Schlüssel gehören nie ins Repo
+backend/data/wachposten/
+schluessel.toml

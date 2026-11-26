@@ -1,0 +1,14 @@
+# Vorlage: ruft die Routine stündlich auf. Ob dann wirklich etwas passiert, entscheiden
+# Hauptschalter, Zeitfenster und Feed-Abstände in der wachposten.toml.
+# Einschalten:   systemctl --user enable --now wachposten-routine.timer
+# Ausschalten:   systemctl --user disable --now wachposten-routine.timer
+[Unit]
+Description=Wachposten Routine – stündlicher Anstoß
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=600
+Persistent=false
+
+[Install]
+WantedBy=timers.target

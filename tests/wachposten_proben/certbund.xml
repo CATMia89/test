@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>BSI Warn- und Informationsdienst (WID): Schwachstellen-Informationen (Security Advisories)</title>
+    <link>https://wid.cert-bund.de/portal/wid/securityadvisory</link>
+    <description>BSI Warn- und Informationsdienst (WID) RSS Feed zur Verteilung Schwachstellen-Informationen (Security Advisories)</description>
+    <pubDate>Thu, 26 Nov 2026 19:43:34 GMT</pubDate>
+    <item>
+      <title>[UPDATE] [hoch] Linux Kernel: Mehrere Schwachstellen</title>
+      <link>https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3321</link>
+      <description>Ein Angreifer kann mehrere Schwachstellen im Linux Kernel ausnutzen, um Sicherheitsmaßnahmen zu umgehen, Daten oder den Systemzustand zu manipulieren, Denial-of-Service-Zustände herbeizuführen oder andere, nicht näher spezifizierte Angriffe durchzuführen.</description>
+      <category>hoch</category>
+      <pubDate>Thu, 26 Nov 2026 12:52:02 GMT</pubDate>
+    </item>
+    <item>
+      <title>[UPDATE] [mittel] Linux Kernel: Mehrere Schwachstellen</title>
+      <link>https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3444</link>
+      <description>Ein Angreifer kann mehrere Schwachstellen im Linux Kernel möglicherweise ausnutzen, um Berechtigungen zu erweitern, Sicherheitsmaßnahmen zu umgehen, Daten offenzulegen oder zu manipulieren, den Speicher zu beschädigen, Denial-of-Service-Zustände zu verursachen oder andere, nicht näher spezifizierte Angriffe durchzuführen.</description>
+      <category>mittel</category>
+      <pubDate>Thu, 26 Nov 2026 12:52:02 GMT</pubDate>
+    </item>
+    <item>
+      <title>[UPDATE] [hoch] Linux Kernel: Mehrere Schwachstellen</title>
+      <link>https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2852</link>
+      <description>Ein Angreifer kann mehrere Schwachstellen in Linux Kernel ausnutzen, um root Rechte zu erlangen, um einen Denial of Service herbeizuführen oder einen nicht näher spezifizierten Angriff durchzuführen.</description>
+      <category>hoch</category>
+      <pubDate>Thu, 26 Nov 2026 12:52:01 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

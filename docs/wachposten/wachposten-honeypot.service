@@ -1,0 +1,40 @@
+# Vorlage: Mini-Honeypot als eigener, abgeschotteter Systemdienst.
+# HINWEIS: Diese Vorlage konnte in der Bau-Umgebung nicht gestartet werden (kein systemd dort).
+# Der Honeypot selbst ist geprüft; die Abschottungs-Zeilen bitte beim ersten Start beobachten
+# (systemctl status wachposten-honeypot).
+#
+# Einrichtung (einmalig):
+#   sudo install -D -m 644 backend/dienste/wachposten/honeypot.py /opt/wachposten-honeypot/honeypot.py
+#   sudo install -m 644 docs/wachposten/wachposten-honeypot.beispiel.toml /etc/wachposten-honeypot.toml
+#   sudo install -m 644 docs/wachposten/wachposten-honeypot.service /etc/systemd/system/
+#   (in /etc/wachposten-honeypot.toml  aktiv = true  setzen)
+#   sudo systemctl daemon-reload && sudo systemctl start wachposten-honeypot
+# Bewusst KEIN "enable": Er startet nicht von selbst beim Hochfahren.
+[Unit]
+Description=Wachposten Mini-Honeypot (protokolliert nur)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/wachposten-honeypot/honeypot.py --config /etc/wachposten-honeypot.toml --daten /var/lib/wachposten-honeypot
+# Wegwerf-Benutzer ohne Rechte, den systemd nur für diesen Dienst anlegt
+DynamicUser=yes
+# Einziger beschreibbarer Ort: /var/lib/wachposten-honeypot
+StateDirectory=wachposten-honeypot
+StateDirectoryMode=0755
+# Fällt er um, bleibt er liegen (kein Neustart-Karussell)
+Restart=no
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+CapabilityBoundingSet=
+MemoryMax=128M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

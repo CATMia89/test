@@ -1,0 +1,133 @@
+{
+  "type": "bundle",
+  "id": "bundle--7c53552d-8ac2-5ebd-8649-0a6031dce81f",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--9c9234ef-ea34-5d60-9975-263ccb8decc2",
+      "created": "2026-11-26T19:59:39.000Z",
+      "modified": "2026-11-26T19:59:39.000Z",
+      "name": "CAT Wachposten (privat)",
+      "identity_class": "individual"
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--6e55a093-33ea-5c53-92cf-0d67571a008f",
+      "name": "203.0.113.42",
+      "pattern": "[ipv4-addr:value = '203.0.113.42']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-26T19:59:39.000Z",
+      "indicator_types": [
+        "unknown"
+      ],
+      "spec_version": "2.1",
+      "created": "2026-11-26T19:59:39.000Z",
+      "modified": "2026-11-26T19:59:39.000Z",
+      "created_by_ref": "identity--9c9234ef-ea34-5d60-9975-263ccb8decc2",
+      "x_cat_typ": "ioc_ip"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--2e19925c-24f7-5ecd-b327-fe640c739d67",
+      "created": "2026-11-26T19:59:39.000Z",
+      "modified": "2026-11-26T19:59:39.000Z",
+      "created_by_ref": "identity--9c9234ef-ea34-5d60-9975-263ccb8decc2",
+      "abstract": "BELEG",
+      "content": "feodo führt den Indikator: Botnet-Steuerserver (C2), Status online, Port 443, AS64500 BEISPIEL-NETZ. Erstbeobachtung laut Quelle: 2026-10-02T08:15:00Z. Von CAT abgerufen: 2026-11-26T19:59:39Z bis 2026-11-26T19:59:39Z.",
+      "object_refs": [
+        "indicator--6e55a093-33ea-5c53-92cf-0d67571a008f"
+      ],
+      "confidence": 50,
+      "labels": [
+        "beleg"
+      ],
+      "x_cat_art": "beleg",
+      "x_cat_confidence": "mittel",
+      "x_cat_kategorie": "feed",
+      "x_cat_quelle": "feodo",
+      "x_cat_zeitstempel": "2026-11-24T00:00:00Z",
+      "x_cat_indikator": "203.0.113.42",
+      "x_cat_herabgestuft": false
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--713b3c0f-5a6b-599c-9252-1967264c171c",
+      "created": "2026-11-26T19:59:39.000Z",
+      "modified": "2026-11-26T19:59:39.000Z",
+      "created_by_ref": "identity--9c9234ef-ea34-5d60-9975-263ccb8decc2",
+      "abstract": "BELEG",
+      "content": "14 fehlgeschlagene SSH-Anmeldeversuche zwischen 2026-11-25T03:12:00Z und 2026-11-25T03:20:40Z (UTC).",
+      "object_refs": [
+        "indicator--6e55a093-33ea-5c53-92cf-0d67571a008f"
+      ],
+      "confidence": 85,
+      "labels": [
+        "beleg"
+      ],
+      "x_cat_art": "beleg",
+      "x_cat_confidence": "hoch",
+      "x_cat_kategorie": "eigenes_system",
+      "x_cat_quelle": "eigenes System (SSH-Journal)",
+      "x_cat_zeitstempel": "2026-11-25T03:20:40Z",
+      "x_cat_indikator": "203.0.113.42",
+      "x_cat_herabgestuft": false
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--46cc7e38-c994-5227-8a19-ddeea5c5edbd",
+      "created": "2026-11-26T19:59:39.000Z",
+      "modified": "2026-11-26T19:59:39.000Z",
+      "created_by_ref": "identity--9c9234ef-ea34-5d60-9975-263ccb8decc2",
+      "abstract": "VERDACHT/HINWEIS – KEIN BELEG",
+      "content": "Der Indikator könnte zur Infrastruktur der Schadsoftware-Familie „BeispielBot“ gehören. Grundlage: Einordnung durch feodo (Stand 2026-11-24T00:00:00Z). Sagt nichts darüber, welche Personen dahinterstehen.",
+      "object_refs": [
+        "indicator--6e55a093-33ea-5c53-92cf-0d67571a008f"
+      ],
+      "confidence": 50,
+      "labels": [
+        "vermutung-kein-beleg"
+      ],
+      "x_cat_art": "vermutung",
+      "x_cat_confidence": "mittel",
+      "x_cat_kategorie": "zuschreibung",
+      "x_cat_quelle": "",
+      "x_cat_zeitstempel": "",
+      "x_cat_indikator": "203.0.113.42",
+      "x_cat_herabgestuft": false
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--7c53552d-8ac2-5ebd-8649-0a6031dce81f",
+      "created": "2026-11-26T19:59:39.000Z",
+      "modified": "2026-11-26T19:59:39.000Z",
+      "created_by_ref": "identity--9c9234ef-ea34-5d60-9975-263ccb8decc2",
+      "name": "Dossier: Indikator 203.0.113.42",
+      "published": "2026-11-26T19:59:39.000Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "indicator--6e55a093-33ea-5c53-92cf-0d67571a008f",
+        "note--2e19925c-24f7-5ecd-b327-fe640c739d67",
+        "note--713b3c0f-5a6b-599c-9252-1967264c171c",
+        "note--46cc7e38-c994-5227-8a19-ddeea5c5edbd"
+      ],
+      "x_cat_status": "ENTWURF – nicht veröffentlicht, manuelle Prüfung ausstehend",
+      "x_cat_vollstaendig_belegt": false,
+      "x_cat_veroeffentlichungs_check": [
+        "1 Passage(n) sind Vermutungen (Zuschreibung/Korrelation). Bei Weitergabe als Verdacht kennzeichnen oder weglassen – nie als Tatsache formulieren.",
+        "Enthält IP-Adressen. Diese können personenbezogene Daten sein (DSGVO) – vor Veröffentlichung prüfen, ob und in welcher Form sie genannt werden dürfen.",
+        "Enthält Angaben aus Fremd-Feeds. Deren Nutzungsbedingungen regeln, ob und wie Inhalte weitergegeben werden dürfen (siehe README, Abschnitt Quellen).",
+        "Veröffentlichung und Weitergabe erfolgen ausschließlich manuell durch dich. CAT sendet nichts."
+      ],
+      "x_cat_offene_fragen": [
+        "Wer betreibt die Adresse aktuell (Whois/Abuse-Kontakt)? Manuell prüfen – Adressen wechseln den Besitzer."
+      ]
+    }
+  ]
+}

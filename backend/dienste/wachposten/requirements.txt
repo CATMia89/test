@@ -1,0 +1,12 @@
+# Wachposten – Abhängigkeiten
+# ===========================
+# LAUFZEIT: keine. Das Modul braucht nur Python 3.11+ (Pop!_OS 24.04 bringt 3.12 mit).
+# Verwendet wird ausschließlich die Standardbibliothek (urllib, sqlite3, tomllib, asyncio ...).
+#
+# Nur für die Probe (tests/test_wachposten.py):
+pytest>=8
+#
+# Welche Quellen laufen ohne / mit Key (gemessen am 26.11.2026):
+#   OHNE Key:  Feodo Tracker, CISA KEV, CERT-Bund (RSS), Spamhaus DROP
+#   OHNE Key möglich, mit Key großzügiger:  GreyNoise Community (gemessenes Limit ohne Key: 25 Abfragen)
+#   MIT Key (kostenlos, https://auth.abuse.ch/):  URLhaus, ThreatFox  – seit 21.10.2026 Pflicht
